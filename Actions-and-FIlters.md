@@ -1,8 +1,6 @@
-For developers, the Airstory WordPress plugin contains a number of [actions and filters that can be used to modify its default behavior](https://codex.wordpress.org/Plugin_API):
+For developers, the Airstory WordPress plugin contains a number of [actions and filters that can be used to modify its default behavior](https://codex.wordpress.org/Plugin_API).
 
-## Actions
-
-### airstory_register_connection
+## Action: airstory_register_connection
 
 Fires when a connection between WordPress and Airstory has been established successfully.
 
@@ -15,7 +13,7 @@ Fires when a connection between WordPress and Airstory has been established succ
 <dd>The information sent to create the target within Airstory: site name, callback URL, and the WordPress user ID.</dd>
 </dl>
 
-### airstory_update_connection
+## Action: airstory_update_connection
 
 Fires when a connection between WordPress and Airstory has been updated successfully. This action works exactly the same as `airstory_register_connection`, but fires when a connection is *updated* instead of when it's first established.
 
@@ -28,7 +26,7 @@ Fires when a connection between WordPress and Airstory has been updated successf
 <dd>The information sent to create the target within Airstory: site name, callback URL, and the WordPress user ID.</dd>
 </dl>
 
-### airstory_update_connection
+## Action: airstory_update_connection
 
 Fires when a connection between WordPress and Airstory has been removed successfully. This action works exactly the same as `airstory_register_connection`, but fires when a connection is *removed* instead of when it's first established.
 
@@ -40,11 +38,11 @@ Fires when a connection between WordPress and Airstory has been removed successf
 <dt>(array) $target</dt>
 </dl>
 
-### airstory_update_all_connections
+## Action: airstory_update_all_connections
 
 This action passes no arguments to the callback, but triggers an asynchronous task that iterates through all connected users and refreshes their connection.
 
-### airstory_import_post
+## Action: airstory_import_post
 
 Fires after an Airstory post has been successfully inserted into WordPress.
 
@@ -53,7 +51,7 @@ Fires after an Airstory post has been successfully inserted into WordPress.
 <dd>The ID of the newly-created post.</dd>
 </dl>
 
-### airstory_update_post
+## Action: airstory_update_post
 
 Fires after an Airstory post has been successfully updated within WordPress.
 
@@ -62,7 +60,7 @@ Fires after an Airstory post has been successfully updated within WordPress.
 <dd>The ID of the updated post.</dd>
 </dl>
 
-### airstory_user_connect
+## Action: airstory_user_connect
 
 Fires when a user has connected their account to Airstory.
 
@@ -71,7 +69,7 @@ Fires when a user has connected their account to Airstory.
 <dd>The ID of the user that just connected.</dd>
 </dl>
 
-#### Example
+### Example
 ```php
 /**
  * Notify the site admin when an author connects to Airstory.
@@ -88,7 +86,7 @@ function mytheme_notify_admin_of_airstory_connection( $user_id ) {
 add_action( 'airstory_user_connect', 'mytheme_notify_admin_of_airstory_connection' );
 ```
 
-### airstory_user_disconnect
+## Action: airstory_user_disconnect
 
 Fires when a user has disconnected their account from Airstory. This is the inverse of `airstory_user_connect`.
 
@@ -98,9 +96,7 @@ Fires when a user has disconnected their account from Airstory. This is the inve
 </dl>
 
 
-## Filters
-
-### airstory_before_insert_content
+## Filter: airstory_before_insert_content
 
 This filter is applied to the Airstory document content before inserting it into the [`wp_insert_post()`](https://developer.wordpress.org/reference/functions/wp_insert_post/) array.
 
@@ -110,7 +106,7 @@ This filter is applied to the Airstory document content before inserting it into
 </dl>
 
 
-### airstory_before_insert_post
+## Filter: airstory_before_insert_post
 
 Filter arguments for new posts from Airstory before they're inserted into the database. For a full list of available parameters, please [see `wp_insert_post()`](https://developer.wordpress.org/reference/functions/wp_insert_post/#parameters).
 
@@ -119,7 +115,7 @@ Filter arguments for new posts from Airstory before they're inserted into the da
 	<dd>An array of arguments for wp_insert_post().</dd>
 </dl>
 
-#### Example
+### Example
 
 ```php
 /**
@@ -136,7 +132,7 @@ function mytheme_set_airstory_post_status( $post ) {
 add_filter( 'airstory_before_insert_post', 'mytheme_set_airstory_post_status' );
 ```
 
-### airstory_get_current_draft
+## Filter: airstory_get_current_draft
 
 Filters the WP_Query arguments used to determine if a post has already been imported (as a draft) into WordPress.
 
@@ -147,7 +143,7 @@ Filters the WP_Query arguments used to determine if a post has already been impo
 <dd>Default WP_Query arguments, for reference; the <code>$query_args</code> array will be merged with the defaults via <a href="https://developer.wordpress.org/reference/functions/wp_parse_args/"><code>wp_parse_args()</code></a>.</dd>
 </dl>
 
-#### Example
+### Example
 
 ```php
 /**
